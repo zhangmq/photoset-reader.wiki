@@ -1,0 +1,80 @@
+**English** · [中文](安装)
+
+# Install
+
+Platform: **Linux** (primary). A Windows build is planned but not done yet; macOS is out of scope.
+
+> ⚠️ **No prebuilt packages yet** (`0.1.0` is a development build). AppImage and the portable tarball
+> will ship with the first release — for now you have to build from source.
+
+## Build from source (the only option today)
+
+Requirements: CMake ≥ 3.21, C++20, Qt 6 (Widgets / Quick / QuickControls2 / ShaderTools / DBus /
+LinguistTools), libarchive, libexif, libheif, liblzma, zlib, libunrar.
+
+One command (check deps → build → test → install → desktop integration):
+
+```bash
+git clone https://github.com/zhangmq/photoset-reader.git
+cd photoset-reader
+./scripts/install.sh                      # installs into ~/.local (no root needed)
+./scripts/install.sh --prefix /usr/local  # system-wide (needs sudo)
+```
+
+Other flags: `--deps-only`, `--install-deps` (install missing packages via your distro, needs sudo),
+`--no-tests`, `--no-desktop`, `-j N`.
+
+When packages are missing the script stops and points you at:
+
+```bash
+./scripts/install-deps.sh --check --build   # just report what's missing
+./scripts/install-deps.sh --build           # install for Arch / Debian·Ubuntu / Fedora / openSUSE
+```
+
+Manual equivalent:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j"$(nproc)"
+ctest --test-dir build --output-on-failure
+cmake --install build --prefix "$HOME/.local"
+```
+
+`cmake --install` installs the binary, the `.desktop` entry, the full hicolor icon set (16–512 + vector)
+and `share/doc/photoset-reader/{LICENSE,THIRD-PARTY.md}`. Translations are compiled into the binary —
+there is **no** separate translations directory.
+
+## Prebuilt packages (**not released yet — wait for the first release**)
+
+| Form | Artifact | Status |
+|---|---|---|
+| AppImage | `photoset-reader-<version>-x86_64.AppImage` | ⏳ pending release |
+| Portable tarball | `photoset-reader-<version>-linux.tar.zst` | ⏳ pending release |
+
+Both are produced by `scripts/package-appimage.sh` / `scripts/package-linux.sh`; the version is taken
+from `CMakeLists.txt`. Come back to this section once a tagged release exists.
+
+## Desktop integration and file associations (optional)
+
+`./scripts/install.sh` does this automatically for user-space prefixes; you can also run it alone:
+
+```bash
+./scripts/install-desktop.sh                       # Exec resolved from PATH
+./scripts/install-desktop.sh --exec ./build/photoset-reader
+```
+
+Making it the default handler only writes your own `~/.config/mimeapps.list`:
+
+```bash
+xdg-mime default photoset-reader.desktop image/jpeg image/png image/webp \
+    application/vnd.comicbook+zip application/vnd.comicbook-rar application/x-cb7 application/x-cbt
+```
+
+Remove the desktop integration with `./scripts/install-desktop.sh --uninstall`.
+
+## Uninstall
+
+- Source install: delete `$PREFIX/bin/photoset-reader`, `$PREFIX/share/applications/photoset-reader.desktop`,
+  `$PREFIX/share/icons/hicolor/*/apps/photoset-reader.*` and `$PREFIX/share/doc/photoset-reader/`.
+- Configuration and favorites live in `~/.config/photoset-reader/` (favorites default to
+  `~/.config/photoset-reader/favorites/`); keep them if you plan to reinstall.

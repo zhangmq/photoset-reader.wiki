@@ -1,0 +1,30 @@
+**English** · [中文](Home)
+
+# photoset-reader
+
+A local image viewer for **manga** and **very large image sets**. Offline, no account, no telemetry.
+Two things matter here: **scaling quality** and **speed**.
+
+## Start here
+
+| Page | What's inside |
+|---|---|
+| [Install](Install) | Build from source (the only option until the first release) |
+| [Usage](Usage) | Opening files, the window layout, mouse, slideshow |
+| [Shortcuts](Shortcuts) | Every key binding (same list as the settings page) |
+| [Progress and favorites](Progress-and-Favorites) | `.prsave` progress files, favorites folder, autosave |
+| [Formats](Formats) | Supported image/archive formats, why HEIC is out |
+| [Settings](Settings) | What every setting does and when it takes effect |
+| [FAQ](FAQ) | Unpaired pages, slow big images, logs, reporting bugs |
+| [Development](Development) | Build, test, translate, icons, packaging |
+
+## In one breath
+
+- **Open**: `photoset-reader -d <folder|archive|image>`, or drag files into the window, or double-click in your file manager (needs desktop integration).
+- **Read**: arrow keys / `PageUp`·`PageDown` / mouse wheel; `Space` for the slideshow; `I` for the info panel.
+- **Resume**: right-click → "Save progress to favorites" (or to a file); pick it up again from the favorites popup or a `.prsave` file.
+
+## Current version
+
+`0.1.0` (development build, not released yet). Release notes will live in the repository's
+[CHANGELOG](https://github.com/zhangmq/photoset-reader/blob/master/CHANGELOG.md).
