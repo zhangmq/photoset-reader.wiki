@@ -10,7 +10,7 @@ Platform: **Linux** (primary). A Windows build is planned but not done yet; macO
 ## Build from source (the only option today)
 
 Requirements: CMake ≥ 3.21, C++20, Qt 6 (Widgets / Quick / QuickControls2 / ShaderTools / DBus /
-LinguistTools), libarchive, libexif, libheif, liblzma, zlib, libunrar.
+LinguistTools / Concurrent), libarchive, libexif, libheif, liblzma, zlib, libunrar.
 
 One command (check deps → build → test → install → desktop integration, including the `.prsave`
 MIME type and the default handler):
