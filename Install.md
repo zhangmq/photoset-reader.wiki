@@ -4,10 +4,20 @@
 
 Platform: **Linux** (primary). A Windows build is planned but not done yet; macOS is out of scope.
 
-> ⚠️ **No prebuilt packages yet** (`0.1.0` is a development build). AppImage and the portable tarball
-> will ship with the first release — for now you have to build from source.
+## Download and run (alpha)
 
-## Build from source (the only option today)
+Grab one of the files from [Releases](https://github.com/zhangmq/photoset-reader/releases):
+
+| Form | For | How |
+|---|---|---|
+| **AppImage** | no dependency digging | `chmod +x photoset-reader-0.1.0-alpha.1-x86_64.AppImage`, then run it; without FUSE use `--appimage-extract-and-run` |
+| **System-deps tarball** | Qt 6 + third-party libs already installed | unpack `photoset-reader-0.1.0-alpha.1-linux-system-deps.tar.zst`, then `./install.sh` (defaults to `~/.local`; `--prefix`, `--uninstall`) |
+
+The tarball's `install.sh` checks runtime dependencies (printing distro-specific install commands when
+something is missing), copies the files, rewrites the `.desktop` `Exec=` to an absolute path, rebuilds
+the desktop/MIME databases and makes `.prsave` files open with the app.
+
+## Build from source (for development)
 
 Requirements: CMake ≥ 3.21, C++20, Qt 6 (Widgets / Quick / QuickControls2 / ShaderTools / DBus /
 LinguistTools / Concurrent), libarchive, libexif, libheif, liblzma, zlib, libunrar.
@@ -43,8 +53,11 @@ cmake --install build --prefix "$HOME/.local"
 
 `cmake --install` installs the binary, the `.desktop` entry (with an **absolute** `Exec=`), the full
 hicolor icon set (16–512 + vector), the `.prsave` MIME package
-(`share/mime/packages/photoset-reader.xml`) and `share/doc/photoset-reader/{LICENSE,THIRD-PARTY.md}`.
-Translations are compiled into the binary — there is **no** separate translations directory.
+(`share/mime/packages/photoset-reader.xml`) and
+`share/doc/photoset-reader/{LICENSE,THIRD-PARTY.md,GPL-3.0-only.txt,LGPL-3.0-only.txt}`
+(the last two are required by LGPL §4(b): Qt is statically linked inside the AppImage — see
+`THIRD-PARTY.md`). Translations are compiled into the binary — there is **no** separate
+translations directory.
 
 ## Prebuilt packages (**not released yet — wait for the first release**)
 
