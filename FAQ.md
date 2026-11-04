@@ -13,6 +13,8 @@ A short wait while paging is allowed; piling up or skipping pages is not.
 **Why are there no thumbnails / no library?**
 This tool only does "viewing": no library, no thumbnail wall, just the viewer. Progress and favorites
 are how you remember positions.
+Hovering the **progress bar** does show thumbnails of the neighbouring pages (turn it off in
+Settings → General) — that is a paging aid, not a gallery.
 
 **Where are progress files and favorites?**
 `~/.config/photoset-reader/favorites/` by default; change it in Settings → General → Favorites folder.
@@ -22,13 +24,13 @@ See [Progress and favorites](Progress-and-Favorites).
 Settings → General → Language, applied immediately; or let it follow the system language.
 
 **Where are the logs? How do I report something useful?**
-Logs go to **stderr** and are always English. Raise the level when you need detail:
+Logs go to **stderr** and are always English. Change the level in **Settings → System → Log level**
+(`debug` / `info` / `warning` (default) / `error` / `off`); it applies immediately and is saved.
+For a single run:
 
 ```bash
-PHOTOSET_LOG=debug photoset-reader -d ~/comics 2> ~/photoset.log
+photoset-reader --log-level debug ~/comics 2> ~/photoset.log
 ```
-
-Levels: `debug` / `info` (default) / `warning` / `error` / `off`.
 
 **Does the app phone home?**
 No. That is part of the product definition: no cloud sync, no online sources, no account, no telemetry,
@@ -40,4 +42,4 @@ Not listed as supported (HEVC patents), see [Formats](Formats).
 **How do I report a bug?**
 Open an issue at <https://github.com/zhangmq/photoset-reader/issues> and include the output of
 `photoset-reader --version`, your distribution and desktop (X11/Wayland), reproduction steps and,
-when relevant, a `PHOTOSET_LOG=debug` log.
+when relevant, a `--log-level debug` log.

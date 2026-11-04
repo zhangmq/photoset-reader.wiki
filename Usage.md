@@ -6,15 +6,17 @@
 
 Three equivalent ways:
 
-1. **Command line**: `photoset-reader -d <folder|archive|image>`; add `--index N` to start at item N.
+1. **Command line**: `photoset-reader <folder|archive|image>` (positional; add `--fullscreen` to start
+   fullscreen). A `.prsave` progress file works too (same as double-clicking it).
 2. **Drag and drop**: drop a folder, archive or image onto the window (with no source the middle of
    the window is a drop zone).
-3. **File manager**: double-click a file (needs desktop integration, see [Install](Install)).
+3. **File manager**: double-click a file or a `.prsave` progress file (needs desktop integration,
+   see [Install](Install)).
 
 **Single instance**: if the app is already running, opening another file/folder forwards the path to
 the existing window (and raises it) instead of starting a second window.
 
-Starting without `-d` gives an empty window that only accepts drops / the right-click menu.
+Starting without a path gives an empty window that only accepts drops / the right-click menu.
 
 ## Window layout
 

@@ -14,7 +14,12 @@ The app **does not remember what you opened**; progress is only written in two s
 
 ## Progress files (`.prsave`)
 
-- "Save progress to file" stores the source and the position; "Open progress file" loads one from anywhere.
+- "Save progress to file" stores the source and the position; "Open progress file" loads one from
+  anywhere.
+- With desktop integration installed, **double-clicking a `.prsave`** in your file manager restores it
+  (MIME type `application/x-photoset-progress`).
+- Opening a progress file starts **at the saved position right away** (position and layout are set before
+  the sequence is attached, so it never flashes page 1 first).
 - Format: a text metadata block, `---`, then JSON rows; the old single-JSON format (v1) is still read.
 - A progress file stores **item keys** (relative paths etc.), not indices — adding or removing files
   does not shift your position.

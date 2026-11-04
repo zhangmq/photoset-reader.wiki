@@ -9,7 +9,7 @@ Two things matter here: **scaling quality** and **speed**.
 
 | Page | What's inside |
 |---|---|
-| [Install](Install) | Build from source (the only option until the first release) |
+| [Install](Install) | Build from source (the only option until the first release), desktop integration |
 | [Usage](Usage) | Opening files, the window layout, mouse, slideshow |
 | [Shortcuts](Shortcuts) | Every key binding (same list as the settings page) |
 | [Progress and favorites](Progress-and-Favorites) | `.prsave` progress files, favorites folder, autosave |
@@ -20,8 +20,8 @@ Two things matter here: **scaling quality** and **speed**.
 
 ## In one breath
 
-- **Open**: `photoset-reader -d <folder|archive|image>`, or drag files into the window, or double-click in your file manager (needs desktop integration).
-- **Read**: arrow keys / `PageUp`·`PageDown` / mouse wheel; `Space` for the slideshow; `I` for the info panel.
+- **Open**: `photoset-reader <folder|archive|image|progress-file>` (positional; `--fullscreen` to start fullscreen), or drag files into the window, or double-click in your file manager (desktop integration also associates `.prsave`).
+- **Read**: arrow keys / `PageUp`·`PageDown` / mouse wheel; hover the progress bar for **neighbouring-page thumbnails** (click one to jump); `Space` for the slideshow; `I` for the info panel.
 - **Resume**: right-click → "Save progress to favorites" (or to a file); pick it up again from the favorites popup or a `.prsave` file.
 
 ## Current version

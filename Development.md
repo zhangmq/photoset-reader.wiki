@@ -10,15 +10,17 @@ cmake --build build -j"$(nproc)"
 ctest --test-dir build --output-on-failure
 ```
 
-Offscreen self-check (no real display; GPU-scaled frames are not captured, use a real machine to eyeball
-the image):
+**The shipped binary has no test/acceptance switches** (screenshots, probes and dev timers were
+removed). UI changes are checked on a real machine plus the log:
 
 ```bash
 QT_FORCE_STDERR_LOGGING=1 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software \
-  ./build/photoset-reader -d .testdata/vol01 --shot /tmp/out.png --delay 2500
+  ./build/photoset-reader .testdata/vol01          # expect zero `qml:` warnings
+photoset-reader --log-level debug <source> 2> log.txt   # when you need details
 ```
 
-Pass criteria: the screenshot exists **and** the log has **zero `qml:` warnings**.
+Keep test runs isolated: `XDG_CONFIG_HOME=$PWD/.tmp/xdg` (**absolute path required**; relative paths
+are ignored and fall back to the real config).
 
 ## Code map
 
@@ -30,14 +32,20 @@ Pass criteria: the screenshot exists **and** the log has **zero `qml:` warnings*
 | `src/sequence.*` · `archive.*` · `sevenzcheck.*` | Scanning and page containers (ZIP/RAR/7Z/TAR) |
 | `src/imageread.*` · `exifmeta.*` | Decoding and EXIF/ICC (single decoder = `QImageReader`) |
 | `src/gpuscale.*` · `gpuscaleritem.*` | GPU linear-light scaling (shaders) |
-| `tests/` | Standalone test executables (`ib-test-*`) |
+| `tools/` | Developer tools (`ib-iconpicker`, a separate binary, not shipped) |
+| `tests/` | Standalone test executables (`ib-test-scan` / `ib-test-meta` / `ib-test-progress`) |
 | `scripts/` | Build / package / deps / translations / icons |
+
+> **The shipped binary contains no test/acceptance switches** (screenshots, probes and dev timers were
+> removed). UI checks happen on a real machine plus the log; tests live in `tests/` as separate
+> executables.
 
 ## Logging
 
 Categorized logging (`src/logging.{h,cpp}`): categories `ib.app`, `ib.ui`, `ib.scan`, `ib.decode`,
-`ib.gpu`; `PHOTOSET_LOG=debug|info|warning|error|off` (default `info`); messages are English, format
-`[module] event: detail`; repeated messages are rate-limited with `iblog::firstTime()`.
+`ib.gpu`; the level comes from **Settings → System → Log level** (default `warning`), with
+`--log-level` as a one-run override; messages are English, format `[module] event: detail`; repeated
+messages are rate-limited with `iblog::firstTime()`; per-item failures are aggregated into one warning.
 
 ## Translations
 

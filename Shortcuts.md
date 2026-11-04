@@ -15,10 +15,13 @@ Identical to the "Shortcuts" page in settings. Only application-specific keys ar
 | `I` | Show / hide the info panel (OSD) |
 | `+` / `=` | Zoom in (Chrome-style steps) |
 | `-` | Zoom out |
-| `[` | Slideshow interval −10 ms |
-| `]` | Slideshow interval +10 ms |
+| `[` | Slideshow interval: one step down |
+| `]` | Slideshow interval: one step up |
 | `Esc` | Leave fullscreen |
 | `Ctrl+Q` | Quit (desktop convention; not listed in settings) |
+
+Interval steps scale with magnitude: below 100 ms ⇒ 10, below 1 s ⇒ 50, below 10 s ⇒ 500, otherwise
+1000 (clamped to 0–60000 ms).
 
 Zoom steps: 25 / 33 / 50 / 67 / 75 / 80 / 90 / 100 / 110 / 125 / 150 / 175 / 200 / 250 / 300 / 400 / 500 %.
 From an arbitrary ratio (say 86% from fit-to-screen), one "zoom in" lands on the next step (90%).
