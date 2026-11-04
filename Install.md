@@ -54,9 +54,9 @@ cmake --install build --prefix "$HOME/.local"
 `cmake --install` installs the binary, the `.desktop` entry (with an **absolute** `Exec=`), the full
 hicolor icon set (16–512 + vector), the `.prsave` MIME package
 (`share/mime/packages/photoset-reader.xml`) and
-`share/doc/photoset-reader/{LICENSE,THIRD-PARTY.md,GPL-3.0-only.txt,LGPL-3.0-only.txt}`
-(the last two are required by LGPL §4(b): Qt is statically linked inside the AppImage — see
-`THIRD-PARTY.md`). Translations are compiled into the binary — there is **no** separate
+`share/doc/photoset-reader/{LICENSE,THIRD-PARTY.md,THIRD-PARTY.en.md,GPL-3.0-only.txt,LGPL-3.0-only.txt}`
+(the third-party notice comes in both Chinese and English; the last two are required by LGPL §4(b) —
+Qt is statically linked inside the AppImage, see `THIRD-PARTY.md`). Translations are compiled into the binary — there is **no** separate
 translations directory.
 
 ## Prebuilt packages (**not released yet — wait for the first release**)
