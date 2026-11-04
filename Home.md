@@ -8,7 +8,7 @@
 
 | 页面 | 内容 |
 |---|---|
-| [安装](安装) | 源码构建安装（预编译包待发版）、桌面集成与文件关联、卸载 |
+| [安装](安装) | 下载 AppImage / 系统依赖版，或从源码构建；桌面集成与文件关联、卸载 |
 | [使用](使用) | 怎么打开图片与压缩包、界面结构、鼠标与滚轮、幻灯片 |
 | [快捷键](快捷键) | 全部按键（与设置里的「快捷键」页一致） |
 | [进度与收藏夹](进度与收藏夹) | `.prsave` 进度文件、收藏夹目录、自动保存规则 |
@@ -25,4 +25,5 @@
 
 ## 当前版本
 
-`0.1.0`（开发中）。版本号与更新内容见仓库的 [CHANGELOG](https://github.com/zhangmq/photoset-reader/blob/master/CHANGELOG.md)。
+`0.1.0-alpha.1`（预发布）。下载见 [Releases](https://github.com/zhangmq/photoset-reader/releases/tag/v0.1.0-alpha.1)，
+更新内容见 [CHANGELOG](https://github.com/zhangmq/photoset-reader/blob/master/CHANGELOG.md)。

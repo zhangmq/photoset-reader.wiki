@@ -71,8 +71,11 @@ Adding a language: add the code to `LANGS` in the script, translate, build. No C
 ## Packaging
 
 ```bash
-./scripts/package-appimage.sh   # dist/photoset-reader-<version>-x86_64.AppImage
-./scripts/package-linux.sh      # dist/photoset-reader-<version>-linux.tar.zst (bundles Qt + third-party libs)
+./scripts/package-appimage.sh               # dist/photoset-reader-<version>-x86_64.AppImage (static Qt)
+./scripts/package-linux.sh                  # dist/photoset-reader-<version>-linux.tar.zst (bundles Qt + third-party libs)
+./scripts/package-linux.sh --system-deps    # dist/photoset-reader-<version>-linux-system-deps.tar.zst (system Qt, ships install.sh)
 ```
 
+A release uploads **AppImage + system-deps** (see
+[Releases](https://github.com/zhangmq/photoset-reader/releases)).
 The version lives only in `CMakeLists.txt` (`project(... VERSION x.y.z)`); artifact names carry it.

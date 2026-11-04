@@ -6,21 +6,24 @@ Platform: **Linux** (primary). A Windows build is planned but not done yet; macO
 
 ## Download and run (alpha)
 
-Grab one of the files from [Releases](https://github.com/zhangmq/photoset-reader/releases):
+Latest pre-release: [**v0.1.0-alpha.1**](https://github.com/zhangmq/photoset-reader/releases/tag/v0.1.0-alpha.1)
+(AppImage 26 MB, system-deps tarball 1.5 MB). Expect the CLI and features to still move during alpha.
 
 | Form | For | How |
 |---|---|---|
-| **AppImage** | no dependency digging | `chmod +x photoset-reader-0.1.0-alpha.1-x86_64.AppImage`, then run it; without FUSE use `--appimage-extract-and-run` |
+| **AppImage** | no dependency digging (bundles Qt and the third-party libraries) | `chmod +x photoset-reader-0.1.0-alpha.1-x86_64.AppImage`, then run it; without FUSE use `--appimage-extract-and-run` |
 | **System-deps tarball** | Qt 6 + third-party libs already installed | unpack `photoset-reader-0.1.0-alpha.1-linux-system-deps.tar.zst`, then `./install.sh` (defaults to `~/.local`; `--prefix`, `--uninstall`) |
 
 The tarball's `install.sh` checks runtime dependencies (printing distro-specific install commands when
 something is missing), copies the files, rewrites the `.desktop` `Exec=` to an absolute path, rebuilds
-the desktop/MIME databases and makes `.prsave` files open with the app.
+the desktop/MIME databases and makes `.prsave` files open with the app. To remove it, run
+`./install.sh --uninstall` from the same unpacked directory.
 
 ## Build from source (for development)
 
 Requirements: CMake ≥ 3.21, C++20, Qt 6 (Widgets / Quick / QuickControls2 / ShaderTools / DBus /
-LinguistTools / Concurrent), libarchive, libexif, libheif, liblzma, zlib, libunrar.
+Concurrent; LinguistTools is optional — the system `lrelease` is used when it is missing), libarchive,
+libexif, libheif, liblzma, zlib, libunrar.
 
 One command (check deps → build → test → install → desktop integration, including the `.prsave`
 MIME type and the default handler):
@@ -59,15 +62,15 @@ hicolor icon set (16–512 + vector), the `.prsave` MIME package
 Qt is statically linked inside the AppImage, see `THIRD-PARTY.md`). Translations are compiled into the binary — there is **no** separate
 translations directory.
 
-## Prebuilt packages (**not released yet — wait for the first release**)
+## Packaging it yourself (for development)
 
-| Form | Artifact | Status |
-|---|---|---|
-| AppImage | `photoset-reader-<version>-x86_64.AppImage` | ⏳ pending release |
-| Portable tarball | `photoset-reader-<version>-linux.tar.zst` | ⏳ pending release |
+```bash
+./scripts/package-appimage.sh                 # dist/photoset-reader-<version>-x86_64.AppImage (static Qt; run scripts/build-static-qt.sh first)
+./scripts/package-linux.sh --system-deps      # dist/photoset-reader-<version>-linux-system-deps.tar.zst (ships install.sh)
+```
 
-Both are produced by `scripts/package-appimage.sh` / `scripts/package-linux.sh`; the version is taken
-from `CMakeLists.txt`. Come back to this section once a tagged release exists.
+The version comes from `CMakeLists.txt` (the only place it lives), so the file names and `--version`
+agree.
 
 ## Desktop integration and file associations (optional)
 
