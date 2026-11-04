@@ -16,7 +16,7 @@ removed). UI changes are checked on a real machine plus the log:
 ```bash
 QT_FORCE_STDERR_LOGGING=1 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software \
   ./build/photoset-reader .testdata/vol01          # expect zero `qml:` warnings
-photoset-reader --log-level debug <source> 2> log.txt   # when you need details
+photoset-reader --log-level debug --log-file log.txt <source>   # when you need details
 ```
 
 Keep test runs isolated: `XDG_CONFIG_HOME=$PWD/.tmp/xdg` (**absolute path required**; relative paths

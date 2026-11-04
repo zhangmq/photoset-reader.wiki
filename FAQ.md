@@ -29,8 +29,12 @@ Logs go to **stderr** and are always English. Change the level in **Settings →
 For a single run:
 
 ```bash
-photoset-reader --log-level debug ~/comics 2> ~/photoset.log
+photoset-reader --log-level debug --log-file ~/photoset.log ~/comics
 ```
+
+`--log-file` also appends the log to a file (timestamp + category + level) instead of relying on the
+terminal; the Windows build is a GUI-subsystem binary with no console, so this is how a bug report
+carries its logs.
 
 **Does the app phone home?**
 No. That is part of the product definition: no cloud sync, no online sources, no account, no telemetry,
