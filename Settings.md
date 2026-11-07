@@ -2,8 +2,12 @@
 
 # Settings
 
-Four tabs: **General / Image / System / Shortcuts**. Most entries are **defaults**: they apply to
-newly opened sources, not to the current reading state.
+Tabs: **General / Image / System / Decode support / Shortcuts**. Most entries are **defaults**: they
+apply to newly opened sources, not to the current reading state.
+
+**Edits use draft semantics**: nothing takes effect until you press **OK**, which also writes the
+configuration file; **Discard** writes nothing (there is nothing to roll back, since the values never
+became active); **Restore defaults** only resets the form and still needs OK.
 
 ## General
 
@@ -21,7 +25,7 @@ newly opened sources, not to the current reading state.
 
 | Item | Meaning |
 |---|---|
-| Scale algorithm | `Nearest` / `Smooth (Qt)` / `Bicubic` / `Lanczos 2` / `Lanczos 3`. Parameters inside each algorithm are fixed; with software rendering only `Smooth (Qt)` takes effect |
+| Scale algorithm | `Nearest` / `Smooth (Qt)` / `Bicubic` / `Lanczos 2` / `Lanczos 3`. Parameters inside each algorithm are fixed. Under **software rendering** (no usable GPU) the other entries are **disabled outright**: only Qt's smooth path is used |
 
 ## System
 
@@ -36,6 +40,13 @@ newly opened sources, not to the current reading state.
 When they take effect: **Prefetch window** applies immediately (handed to the current viewer);
 "Include hidden items / Recursion depth / Nested archive limit" are scan parameters and apply on the
 **next open or manual rescan** — changing settings never rebuilds the current source.
+
+## Decode support
+
+A read-only page listing the suffixes this machine can **really** decode together with the component
+behind each one (built-in Qt / `windowscodecs.dll` / `libgdk_pixbuf-2.0.so.0` / the external program's
+real path), marking providers as "fallback only" or "not available". The data comes from a single probe
+at startup — restart the app after installing system codec packages. See [Formats](Formats).
 
 ## Shortcuts
 

@@ -25,6 +25,22 @@ trees, in-page objects or text. PDF is out of scope.
 When a solid/streaming archive cannot be opened the app says so, and the source is still browsable as
 a plain file (you never wait forever).
 
+## What this machine can actually do: Settings → Decode support
+
+The tables above describe **intent**; whether a format really decodes depends on what is installed.
+The app probes once at startup and shows the result in **Settings → Decode support** (the log carries
+one `[cap]` line per provider):
+
+| Component | Meaning |
+|---|---|
+| Built-in (Qt) | Compiled into the binary (PNG/BMP/XPM/XBM/PNM…); no component name is shown |
+| `windowscodecs.dll` | Windows Imaging Component: covers many RAW/HEIF formats, depending on installed codecs |
+| `libgdk_pixbuf-2.0.so.0` | gdk-pixbuf on Linux (GNOME stack), optional |
+| External programs | `magick` / `convert` / `vips` etc., used as a **fallback** only (they claim no suffixes); the real path is shown |
+
+When a `.so` / `.dll` is missing the whole provider disappears **silently** (everything is loaded via
+`dlopen` at runtime), so if a format refuses to open, look at that page first.
+
 ## Why HEIC / HEIF is not listed
 
 Its pixels need an **HEVC decoder**, and HEVC is patent-encumbered (Access Advance pool), so no decoder

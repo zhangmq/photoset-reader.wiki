@@ -20,10 +20,10 @@
 ## 一句话说明
 
 - **打开**：`photoset-reader <文件夹|压缩包|图片|进度文件>`（位置参数；`--fullscreen` 启动即全屏），或者把文件/文件夹拖进窗口，或者在文件管理器里双击（需装桌面集成，`.prsave` 也已关联）。
-- **看图**：方向键 / `PageUp`·`PageDown` / 鼠标滚轮；进度条上悬停出**邻近页缩略图**（点一下跳过去）；`Space` 播放幻灯片；`I` 看信息面板。
+- **看图**：方向键 / `PageUp`·`PageDown` / 鼠标滚轮；进度条上悬停出**邻近页缩略图**（点一下跳过去）；`Space` 播放幻灯片；`I` 看信息面板；`F11` 或 `Alt+Enter` 切全屏。
 - **进度**：右键菜单「保存进度到收藏夹」或「保存进度到文件」，下次从收藏夹或 `.prsave` 接着看。
 
 ## 当前版本
 
-`0.1.0-alpha.1`（预发布）。下载见 [Releases](https://github.com/zhangmq/photoset-reader/releases/tag/v0.1.0-alpha.1)，
+`0.1.0-beta.1`（预发布），支持 Linux 与 Windows。下载见 [Releases](https://github.com/zhangmq/photoset-reader/releases/tag/v0.1.0-beta.1)，
 更新内容见 [CHANGELOG](https://github.com/zhangmq/photoset-reader/blob/master/CHANGELOG.md)。
