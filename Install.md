@@ -2,22 +2,23 @@
 
 # Install
 
-Platform: **Linux** (primary). A Windows build is planned but not done yet; macOS is out of scope.
+Platform: **Linux** (primary, X11 / Wayland) and **Windows 10 1809+** (beta); macOS is out of scope.
 
-## Download and run (alpha)
+## Download and run (beta)
 
-Latest pre-release: [**v0.1.0-alpha.1**](https://github.com/zhangmq/photoset-reader/releases/tag/v0.1.0-alpha.1)
-(AppImage 26 MB, system-deps tarball 1.5 MB). Expect the CLI and features to still move during alpha.
+Latest pre-release: [**v0.1.0-beta.1**](https://github.com/zhangmq/photoset-reader/releases/tag/v0.1.0-beta.1)
+(AppImage 21 MB, install tree 2.4 MB, Windows portable zip 28 MB). The CLI may still move during beta.
 
 | Form | For | How |
 |---|---|---|
-| **AppImage** | no dependency digging (bundles Qt and the third-party libraries) | `chmod +x photoset-reader-0.1.0-alpha.1-x86_64.AppImage`, then run it; without FUSE use `--appimage-extract-and-run` |
-| **System-deps tarball** | Qt 6 + third-party libs already installed | unpack `photoset-reader-0.1.0-alpha.1-linux-system-deps.tar.zst`, then `./install.sh` (defaults to `~/.local`; `--prefix`, `--uninstall`) |
+| **AppImage** | no dependency digging (bundles Qt and the third-party libraries) | `chmod +x photoset-reader-0.1.0-beta.1-x86_64.AppImage`, then run it; without FUSE use `--appimage-extract-and-run` |
+| **Install tree** | Qt 6 + third-party libs already installed | unpack `photoset-reader-0.1.0-beta.1-linux-x86_64-install-tree.tar.gz` into a prefix: `tar -xzf … -C ~/.local` (brings `bin/` and `share/` into place) |
+| **Windows portable** | Windows 10 1809+ | unpack `photoset-reader-0.1.0-beta.1-windows-x64.zip` and run `photoset-reader.exe` (DLLs included; no installer, no registry writes) |
 
-The tarball's `install.sh` checks runtime dependencies (printing distro-specific install commands when
-something is missing), copies the files, rewrites the `.desktop` `Exec=` to an absolute path, rebuilds
-the desktop/MIME databases and makes `.prsave` files open with the app. To remove it, run
-`./install.sh --uninstall` from the same unpacked directory.
+The install tree is just `bin/` plus `share/` (binary, `.desktop`, icons, license). Unpacking it into
+`~/.local` is enough for a user-level install; for the desktop/MIME integration and the `.prsave`
+handler, build from source and run `./scripts/install.sh` (it also checks runtime dependencies and
+prints distro-specific install commands).
 
 ## Build from source (for development)
 
