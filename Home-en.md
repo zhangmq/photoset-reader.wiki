@@ -22,6 +22,7 @@ Two things matter here: **scaling quality** and **speed**.
 
 - **Open**: `photoset-reader <folder|archive|image|progress-file>` (positional; `--fullscreen` to start fullscreen), or drag files into the window, or double-click in your file manager (desktop integration also associates `.prsave`).
 - **Read**: arrow keys / `PageUp`·`PageDown` / mouse wheel; hover the progress bar for **neighbouring-page thumbnails** (click one to jump); `Space` for the slideshow; `I` for the info panel; `F11` or `Alt+Enter` toggles fullscreen.
+- **Webtoon**: bottom-bar toggle, continuous vertical scrolling; `Space` auto-scrolls at a constant speed, `[` `]` change it, and the position is stored as item + pixel offset so it resumes exactly.
 - **Resume**: right-click → "Save progress to favorites" (or to a file); pick it up again from the favorites popup or a `.prsave` file.
 
 ## Current version

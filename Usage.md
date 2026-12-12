@@ -46,6 +46,28 @@ There is exactly one screen: the **viewer**.
 "Default slideshow interval"; the minimum is 10 ms. Loop modes (none / all / within folder) are on the
 bottom bar. While playing, a still mouse for 2.5 s hides the cursor and the overlays; any input wakes them.
 
+While playing the screen is **not** dimmed, blanked or locked: slideshow and webtoon auto-scroll both
+count as playing, and the system's power policy resumes as soon as playback stops (Wayland: the
+idle-inhibit protocol; X11: D-Bus ScreenSaver or XScreenSaver; Windows: `SetThreadExecutionState`).
+Note that opening the settings panel stops playback, so the inhibition is released then too.
+
+## Webtoon
+
+The bottom-bar toggle switches the whole view to **continuous vertical scrolling** — no layout /
+zoom-lock / loop / slideshow / OSD controls. Every item is scaled to the column width (1× = full
+width, can zoom out) and stacked with no gaps; the position is item + pixel offset inside it, so a
+`.prsave` resumes exactly.
+
+| Action | Effect |
+|---|---|
+| Wheel / left-drag | Scroll |
+| `↑` `↓` | Scroll a quarter screen |
+| `PageUp` `PageDown` | Scroll one screen |
+| `←` `→` | Previous / next item |
+| `Ctrl+wheel`, `+` `-` | Column zoom |
+| `Space` | Auto-scroll (constant speed); `[` `]` change the speed (10–2000 px/s) |
+| Timeline | Jump by item |
+
 ## Double-page (spreads)
 
 Switch layouts on the bottom bar. In double-page mode two pages sit side by side; wide pages get a

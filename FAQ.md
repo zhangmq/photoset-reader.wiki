@@ -10,6 +10,18 @@ pages are paired, a trailing single page gets its own screen. That is layout log
 That is the image not being ready yet (first decode). Raise the prefetch window in Settings → System.
 A short wait while paging is allowed; piling up or skipping pages is not.
 
+**The screen still dims or blanks while playing?**
+Check the log for `[ui] inhibit: on (…)` (`--log-level debug`):
+- nothing ⇒ the inhibition was never applied (that was the case when opening from the favourites
+  before 0.1.0; fixed since);
+- `failed (…)` ⇒ this desktop exposes no usable inhibition path (minimal compositor / no desktop
+  service);
+- `on (wayland idle-inhibit)` but the screen still dims ⇒ most likely the monitor's own power saving
+  or ambient-light feature, or another program (e.g. `swayidle`) blanking the screen — not this app.
+
+Also note that opening the settings panel stops playback, and playback stops at the end of the list,
+so the inhibition is released and the system policy applies again.
+
 **Why are there no thumbnails / no library?**
 This tool only does "viewing": no library, no thumbnail wall, just the viewer. Progress and favorites
 are how you remember positions.

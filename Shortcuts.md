@@ -26,6 +26,17 @@ Active whenever the **window is active**, no matter which item holds the focus.
 | `Menu` / `Shift+F10` | Open the context menu (**window centre**, unrelated to the mouse position) |
 | `Ctrl+Q` | Quit (desktop convention; not listed in settings) |
 
+**In webtoon mode the same keys mean something else** (page-mode actions never leak through):
+
+| Key | Action |
+|---|---|
+| `↑` `↓` | Scroll up / down a quarter screen (**not** previous/next folder) |
+| `PageUp` `PageDown` | Scroll up / down one screen |
+| `←` `→` | Previous / next item (**not** previous/next page) |
+| `Space` | Start / stop auto-scroll |
+| `[` `]` | Auto-scroll speed −/+ (×1.25 steps, 10–2000 px/s) |
+| `+` `=` / `-` | Column zoom in / out |
+
 **Why fullscreen needs its own key**: Windows has no system-wide “toggle fullscreen” shortcut.
 `Alt+Enter` and `F11` are both **application** conventions (the OS only provides `Win+↑/↓`,
 `Win+←/→` for maximise and snapping).
