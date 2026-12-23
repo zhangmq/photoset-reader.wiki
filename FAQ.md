@@ -7,8 +7,11 @@ Pairing is based on aspect ratio: wide (spread) pages get a screen of their own,
 pages are paired, a trailing single page gets its own screen. That is layout logic, not a lost page.
 
 **Why does "Loading…" flash while paging big images?**
-That is the image not being ready yet (first decode). Raise the prefetch window in Settings → System.
-A short wait while paging is allowed; piling up or skipping pages is not.
+That is the image not being ready yet (first decode). Prefetch is on by default and picks its window
+(1–4 pages) from the flip rate, so there is no manual image-count setting. A short wait while paging
+is allowed; piling up or skipping pages is not. For huge images with tile rendering on, a longest
+side ≥ 3840 prefers the DirectTile sequential stream and falls back to a normal decode when streaming
+is unsupported.
 
 **The screen still dims or blanks while playing?**
 Check the log for `[ui] inhibit: on (…)` (`--log-level debug`):

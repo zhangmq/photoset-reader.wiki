@@ -18,12 +18,15 @@ trees, in-page objects or text. PDF is out of scope.
 | Format | Supported when |
 |---|---|
 | ZIP / CBZ, TAR / CBT | Always (random access by nature) |
-| RAR / CBR | Only when not solid (solid archives cannot be read randomly) |
-| 7Z / CB7 | Same: the header is parsed to detect solid |
+| RAR / CBR | **Both non-solid and solid (including encrypted)**; solid uses a background decode-cache wrapper exposing indexed (pseudo-random) reads; nested archives are supported one level deep |
+| 7Z / CB7 | Non-solid only; the header is parsed to detect solid, and **solid 7z is still unsupported** |
 | gz / bz2 / xz / zst | Pure streaming, **not supported** (extract first) |
 
-When a solid/streaming archive cannot be opened the app says so, and the source is still browsable as
-a plain file (you never wait forever).
+Solid RAR extracts the sequence's entries sequentially into a disk cache (default
+`~/.cache/photoset-reader/archive-cache`; change it in Settings → System → Archive cache folder);
+entries outside the sequence are not cached. If directory depth or nested-archive depth/size limits
+leave entries unexpanded, a persistent scan notice lists them. Solid 7z / streaming archives that
+cannot be opened produce an explanation, and the source is still browsable as a plain file.
 
 ## What this machine can actually do: Settings → Decode support
 

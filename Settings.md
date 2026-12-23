@@ -26,6 +26,9 @@ became active); **Restore defaults** only resets the form and still needs OK.
 | Item | Meaning |
 |---|---|
 | Scale algorithm | `Nearest` / `Smooth (Qt)` / `Bicubic` / `Lanczos 2` / `Lanczos 3`. Parameters inside each algorithm are fixed. Under **software rendering** (no usable GPU) the other entries are **disabled outright**: only Qt's smooth path is used |
+| Downsample on load | **On by default**: first paint decodes at screen scale (JPEG uses DCT 1/2–1/8); once prefetch is idle and playback is stopped the current screen is upgraded to the original. Images too large for a full decode are force-downsampled even with this off |
+| Tile rendering | **Off by default**: page/webtoon views upload and draw in tiles (at most 1024 source pixels per tile) so one GPU texture cannot exceed the limit; images with a longest side ≥ 3840 prefer the DirectTile sequential stream into a temporary row store and fall back to a normal full decode when streaming is unsupported |
+| Reveal tiles as they arrive | **Off by default**: progressively show completed tiles/source rows; only meaningful with tile rendering on |
 
 ## System
 
@@ -33,13 +36,16 @@ became active); **Restore defaults** only resets the form and still needs OK.
 |---|---|
 | Include hidden items | Hidden folders are skipped by default (detection follows the OS: dot prefix / hidden attribute) |
 | Recursion depth | Maximum subfolder depth to scan (default 5) |
-| Prefetch window | Images decoded ahead (default 8); the window slides as you page |
+| Prefetch | **On by default**: window size (1–4 pages) is chosen automatically from flip rate × per-image latency; no manual image count. Off = current screen only |
 | Nested archive limit | Nested archives larger than this are not opened (default 512 MB); takes effect on the next expansion |
+| Archive cache folder | Empty by default = `archive-cache` under the cache directory (Linux: `~/.cache/photoset-reader/archive-cache`); sequential solid RAR cache; applies on the next open/rescan |
 | Log level | `debug` / `info` / `warning` (default) / `error` / `off`; applies immediately and is saved; `--log-level` overrides it for one run |
 
-When they take effect: **Prefetch window** applies immediately (handed to the current viewer);
-"Include hidden items / Recursion depth / Nested archive limit" are scan parameters and apply on the
-**next open or manual rescan** — changing settings never rebuilds the current source.
+When they take effect: **Prefetch** and the Image switches are handed to the current viewer
+(the original-image upgrade only runs when not playing and prefetch is idle);
+"Include hidden items / Recursion depth / Nested archive limit / Archive cache folder" are scan
+parameters and apply on the **next open or manual rescan** — changing settings never rebuilds the
+current source.
 
 ## Decode support
 
