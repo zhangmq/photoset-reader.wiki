@@ -45,6 +45,10 @@ There is exactly one screen: the **viewer**.
 `Space` starts/stops it. The interval comes from the bottom bar's speed menu or the setting
 "Default slideshow interval"; the minimum is 10 ms. Loop modes (none / all / within folder) are on the
 bottom bar. While playing, a still mouse for 2.5 s hides the cursor and the overlays; any input wakes them.
+While playing, page keys, timeline clicks/drags and folder switching collapse into one final intent
+(last wins) that takes priority over the automatic dwell timer without stopping playback; if the
+current screen is not ready, the intent runs once it is. Automatic advancement still waits for the
+current screen to be presented.
 
 While playing the screen is **not** dimmed, blanked or locked: slideshow and webtoon auto-scroll both
 count as playing, and the system's power policy resumes as soon as playback stops (Wayland: the
